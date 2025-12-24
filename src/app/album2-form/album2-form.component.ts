@@ -60,7 +60,15 @@ export class Album2FormComponent implements OnInit {
        id:this.eidtObj.id
       }
       console.log(UpdateObj);
-      
+      this._albumService.updateAlbum(UpdateObj)
+      .subscribe({
+        next:res=>{
+          console.log(res);
+          this.albumForm.reset()
+          this.isEdit=false
+          this._snackBar.openSnackBar(`The album with id ${UpdateObj.id} Updates successfully !!`)
+        }
+      })
     }
   }
 }
