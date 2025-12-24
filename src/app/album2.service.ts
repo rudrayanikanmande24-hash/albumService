@@ -1,0 +1,82 @@
+import { Injectable } from '@angular/core';
+import { Ialbum } from './model/album';
+import { Observable, of, Subject } from 'rxjs';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class Album2Service {
+
+  albumArr:Array<Ialbum>=[
+       {
+    userId: 1,
+    id: "1",
+    title: "quidem molestiae enim"
+  },
+  {
+    userId: 1,
+    id: "2",
+    title: "sunt qui excepturi placeat culpa"
+  },
+  {
+    userId: 1,
+    id: "3",
+    title: "omnis laborum odio"
+  },
+  {
+    userId: 1,
+    id: "4",
+    title: "non esse culpa molestiae omnis sed optio"
+  },
+  {
+    userId: 1,
+    id: "5",
+    title: "eaque aut omnis a"
+  },
+  {
+    userId: 1,
+    id: "6",
+    title: "natus impedit quibusdam illo est"
+  },
+  {
+    userId: 1,
+    id: "7",
+    title: "quibusdam autem aliquid et et quia"
+  },
+  {
+    "userId": 1,
+    id: "8",
+    "title": "qui fuga est a eum"
+  },
+  {
+    userId: 1,
+    id: "9",
+    title: "saepe unde necessitatibus rem"
+  }
+  ]
+
+ editObj$ : Subject<Ialbum> = new Subject()
+
+  constructor() { }
+
+  fetchAllAlbum():Observable<Ialbum[]>{
+   return of(this.albumArr)
+  }
+
+  createAlbum(r:Ialbum):Observable<Ialbum>{
+   this.albumArr.unshift(r)
+   return of(r)
+  }
+
+  updateAlbum(upadte:Ialbum):Observable<Ialbum>{
+   let i = this.albumArr.findIndex(p=>p.id === upadte.id)
+   this.albumArr[i]=upadte
+   return of(upadte)
+  }
+
+  removeAlbum(id:string):Observable<string>{
+   let i = this.albumArr.findIndex(p=>p.id === id)
+   this.albumArr.splice(i,1)
+   return of(id)
+  }
+}

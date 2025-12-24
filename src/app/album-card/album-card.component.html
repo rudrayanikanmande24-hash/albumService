@@ -1,0 +1,16 @@
+<div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let a of albumArr">
+        <div class="card h-100">
+            <div class="card-header">
+                <h1>{{a.userId}}</h1>
+            </div>
+            <div class="card-body">
+                <p>{{a.title}}</p>
+            </div>
+            <div class="card-footer d-flex justify-content-between">
+                <button mat-raised-button color="primary" (click)="onEdit(a)" class="mr-2">Edit</button>
+                <button mat-raised-button color="warn"  (click)="onRemove(a.id)">Remove</button>
+            </div>
+        </div>
+    </div>
+</div>
